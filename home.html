@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Weather System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1 class="logo">🌦 Weather Monitoring System</h1>
+
+<nav>
+
+<a href="home.html">Home</a>
+<a href="updates.html">Updates</a>
+<a href="archive.html">Archive</a>
+<a href="preparedness.html">Preparedness</a>
+<a href="alerts.html">Alerts</a>
+<a href="aboutus.html">About Us</a>
+
+<label class="switch">
+<input type="checkbox" onclick="toggleDarkMode()">
+<span class="slider"></span>
+</label>
+
+</nav>
+
+</header>
+
+<div class="content">
+
+<div class="main-container">
+
+<!-- LEFT SIDE : Search History -->
+
+<div class="history">
+
+<h3>Search History</h3>
+<ul id="historyList"></ul>
+
+</div>
+
+<!-- RIGHT SIDE : Weather Search -->
+
+<div class="weather-section">
+
+<h2>Search Weather</h2>
+
+<!-- Search Box -->
+
+<div class="search-box">
+
+<input type="text" id="cityInput" placeholder="Enter city name">
+
+<button onclick="getWeather()">Search</button>
+
+</div>
+
+<p id="error"></p>
+
+<div class="weather-box">
+
+<div class="weather-row">
+<span>Temperature :</span>
+<span id="temp"></span>
+</div>
+
+<div class="weather-row">
+<span>Wind Speed :</span>
+<span id="wind"></span>
+</div>
+
+<div class="weather-row">
+<span>Humidity :</span>
+<span id="humidity"></span>
+</div>
+
+<div class="weather-row">
+<span>Air Quality :</span>
+<span id="air"></span>
+</div>
+
+<div class="weather-row">
+<span>Condition :</span>
+<span id="condition"></span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

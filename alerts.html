@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - Weather Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <h1 class="logo">🌦 Weather Monitoring System</h1>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="updates.html">Updates</a>
+        <a href="archive.html">Archive</a>
+        <a href="preparedness.html">Preparedness</a>
+        <a href="alerts.html" class="active">Alerts</a>
+        <a href="aboutus.html">About Us</a>
+
+        <label class="switch">
+            <input type="checkbox" id="darkToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </nav>
+</header>
+
+<div class="content">
+    <div class="alerts-page">
+        <h2 class="page-title">🚨 Live Weather Alerts & Conditions</h2>
+        <p class="page-subtitle">Enter city or pincode to check current weather and active threats</p>
+
+        <!-- Search -->
+        <div class="search-container">
+            <input type="text" id="locationInput" placeholder="Enter city or pincode (e.g. Indore or 452001)" value="Indore">
+            <button onclick="checkAlerts()" class="search-btn">
+                <i class="fas fa-search"></i> Check Alerts
+            </button>
+            <button onclick="getUserLocation()" class="location-btn">
+                <i class="fas fa-location-crosshairs"></i> My Location
+            </button>
+        </div>
+
+        <div id="error" class="error-message"></div>
+
+        <!-- Current Weather -->
+        <div class="current-weather-card" id="currentWeatherCard">
+            <!-- Filled by JavaScript -->
+        </div>
+
+        <!-- Alerts Section -->
+        <h3 class="section-title">Active Weather Alerts</h3>
+        <div class="alerts-grid" id="alertsGrid">
+            <!-- Filled by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script src="alerts.js"></script>
+</body>
+</html>

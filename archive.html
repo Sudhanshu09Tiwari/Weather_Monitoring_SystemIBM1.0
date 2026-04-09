@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Disaster Archive</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+<header>
+
+<h1 class="logo">🌦 Weather Monitoring System</h1>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="updates.html">Updates</a>
+<a href="archive.html">Archive</a>
+<a href="preparedness.html">Preparedness</a>
+<a href="alerts.html">Alerts</a>
+<a href="aboutus.html">About Us</a>
+
+<label class="switch">
+<input type="checkbox" onclick="toggleDarkMode()">
+<span class="slider"></span>
+</label>
+
+</nav>
+
+</header>
+
+<div class="content">
+
+<h2 style="text-align:center;">DISASTER ARCHIVE MAP</h2>
+
+<div id="map"></div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="archive.js"></script>
+
+</body>
+</html>

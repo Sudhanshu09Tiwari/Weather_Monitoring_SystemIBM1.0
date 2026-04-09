@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Weather Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <h1 class="logo">🌦 Weather Monitoring System</h1>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="updates.html">Updates</a>
+        <a href="archive.html">Archive</a>
+        <a href="preparedness.html">Preparedness</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="aboutus.html" class="active">About Us</a>
+
+        <label class="switch">
+            <input type="checkbox" id="darkToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </nav>
+</header>
+
+<div class="content">
+    <div class="about-section">
+
+        <!-- HERO SECTION -->
+        <div class="hero-about">
+            <div class="hero-content">
+                <h1 class="typing-title">Know The Story Behind This Project</h1>
+                <p class="hero-subtitle">Real-time weather intelligence meets life-saving preparedness</p>
+            </div>
+            <div class="floating-icons">
+                <span class="float-icon">☁️</span>
+                <span class="float-icon">🌧️</span>
+                <span class="float-icon">⚡</span>
+                <span class="float-icon">🌪️</span>
+                <span class="float-icon">🔥</span>
+            </div>
+        </div>
+
+        <div class="about-container">
+
+            <!-- Live Statistics -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h2 id="users">0</h2>
+                    <p>Users Protected</p>
+                </div>
+                <div class="stat-item">
+                    <h2 id="disasters">0</h2>
+                    <p>Disasters Covered</p>
+                </div>
+                <div class="stat-item">
+                    <h2 id="cities">0</h2>
+                    <p>Cities Monitored</p>
+                </div>
+                <div class="stat-item">
+                    <h2 id="alerts">0</h2>
+                    <p>Alerts Delivered</p>
+                </div>
+            </div>
+
+            <!-- Features Grid with 3D Hover -->
+            <h2 class="section-title">Powerful Features</h2>
+            <div class="features-grid" id="featuresGrid">
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-cloud-sun"></i>
+                    <h4>Real-time Weather</h4>
+                    <p>Live temperature, humidity, wind speed & air quality from any city.</p>
+                </div>
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-archive"></i>
+                    <h4>Weather Archive</h4>
+                    <p>Historical data for better planning and research.</p>
+                </div>
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-bell"></i>
+                    <h4>Disaster Alerts</h4>
+                    <p>Instant notifications for dangerous weather events.</p>
+                </div>
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Preparedness Guidelines</h4>
+                    <p>Interactive steps with progress tracking.</p>
+                </div>
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Interactive Map</h4>
+                    <p>Visual tracking with location-based insights.</p>
+                </div>
+                <div class="feature-item" data-tilt>
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Fully Responsive</h4>
+                    <p>Perfect experience on every device.</p>
+                </div>
+            </div>
+
+            <!-- Developer Card -->
+            <h2 class="section-title">Meet the Creator</h2>
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <div class="team-info">
+                    <h4>Sudhanshu Tiwari</h4>
+                    <p>B.Tech in Computer Science & Engineering</p>
+                    <p>From Shri Vaishnav Vidyapeeth Vishwavidhalaya, Indore</p>
+                    <p>Intern at IBM</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission -->
+            <div class="mission-box">
+                <h3>Our Mission</h3>
+                <p>
+                    To empower individuals and communities with timely weather intelligence and 
+                    practical knowledge so that no one faces nature’s fury unprepared.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+// Dark Mode
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+}
+
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("darkToggle").checked = true;
+}
+
+// Animated Counter
+function animateCounter(id, target, suffix = "") {
+    let start = 0;
+    const duration = 2500;
+    const increment = target / (duration / 16);
+    const el = document.getElementById(id);
+
+    const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+            el.textContent = target.toLocaleString() + suffix;
+            clearInterval(timer);
+        } else {
+            el.textContent = Math.floor(start).toLocaleString();
+        }
+    }, 16);
+}
+
+// 3D Tilt Effect for Feature Cards
+function addTiltEffect() {
+    const cards = document.querySelectorAll('.feature-item');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 15;
+            const rotateY = (centerX - x) / 15;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        });
+    });
+}
+
+// Scroll Reveal Animation
+function revealOnScroll() {
+    const sections = document.querySelectorAll('.stats-container, .features-grid, .team-card, .mission-box');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(50px)';
+        section.style.transition = 'all 0.8s ease';
+        observer.observe(section);
+    });
+}
+
+// Initialize Everything
+window.onload = () => {
+    // Counters
+    animateCounter("users", 200568);
+    animateCounter("disasters", 12);
+    animateCounter("cities", 10000);
+    animateCounter("alerts", 85566);
+
+    // Add tilt effect
+    addTiltEffect();
+
+    // Scroll animations
+    revealOnScroll();
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Preparedness • Weather System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header>
+    <h1 class="logo">🌦 Weather Monitoring System</h1>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="updates.html">Updates</a>
+        <a href="archive.html">Archive</a>
+        <a href="preparedness.html" class="active">Preparedness</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="aboutus.html">About Us</a>
+
+        <label class="switch">
+            <input type="checkbox" id="darkToggle" onclick="toggleDarkMode()">
+            <span class="slider"></span>
+        </label>
+    </nav>
+</header>
+
+<div class="content">
+    <div class="page-header">
+        <h2>🛡️ Disaster Preparedness Guidelines</h2>
+        <p>Select a disaster from the list to view detailed safety steps. Your progress is saved automatically.</p>
+    </div>
+
+    <div class="prep-container">
+        
+        <!-- Left Sidebar: Ordered Disaster List -->
+        <div class="disaster-list">
+            <h3><i class="fas fa-list"></i> Select Disaster</h3>
+            <ul id="disasterList"></ul>
+        </div>
+
+        <!-- Right Side: Steps Panel -->
+        <div class="steps-panel" id="stepsPanel">
+            <div class="steps-header">
+                <h3 id="selectedDisaster">Select a disaster to begin</h3>
+                <button class="print-btn" onclick="printGuide()">
+                    <i class="fas fa-print"></i> Print Guide
+                </button>
+            </div>
+            
+            <ul id="stepsList" class="steps-list"></ul>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">0 of 0 steps completed</p>
+        </div>
+    </div>
+</div>
+
+<script src="preparedness.js"></script>
+</body>
+</html>
